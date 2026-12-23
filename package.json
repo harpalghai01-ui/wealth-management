@@ -1,0 +1,29 @@
+{
+  "name": "portfolio-manager",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "tsx --test lib/calc.test.ts lib/auth-crypto.test.ts lib/nav.test.ts lib/db.test.ts",
+    "sync:yahoo": "tsx scripts/sync-yahoo.ts",
+    "test:yahoo": "py -3 -m unittest discover -s scripts -p test_yahoo_finance.py"
+  },
+  "dependencies": {
+    "@gsap/react": "^2.1.2",
+    "gsap": "^3.13.0",
+    "lucide-react": "^0.544.0",
+    "next": "^15.5.4",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.13",
+    "@types/node": "^22.18.6",
+    "@types/react": "^19.1.13",
+    "@types/react-dom": "^19.1.9",
+    "tailwindcss": "^4.1.13",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2"
+  }
+}
