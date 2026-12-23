@@ -12,9 +12,18 @@ export function middleware(request: NextRequest) {
     return NextResponse.next({ request: { headers: requestHeaders } });
   }
   if (!request.cookies.has(sessionCookie)) {
-    const login = new URL("/auth", request.url);
-    login.searchParams.set("next", `${pathname}${request.nextUrl.search}`);
-    return NextResponse.redirect(login);
+    const host = request.headers.get("x-forwarded-host")?.split(",")[0]?.trim()
+      || request.headers.get("host");
+    const protocol = request.headers.get("x-forwarded-proto")?.split(",")[0]?.trim()
+      || request.nextUrl.protocol.replace(/:$/, "");
+    if (!host) throw new Error("Cannot redirect unauthenticated request without a host header.");
+    if (protocol !== "http" && protocol !== "https") {
+      throw new Error(`Cannot redirect using unsupported protocol: ${protocol}`);
+    }
+
+    const loginUrl = new URL("/auth", `${protocol}://${host}`);
+    loginUrl.searchParams.set("next", `${pathname}${request.nextUrl.search}`);
+    return NextResponse.redirect(loginUrl);
   }
   return NextResponse.next({ request: { headers: requestHeaders } });
 }
